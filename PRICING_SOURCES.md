@@ -10,6 +10,7 @@
 
 - Batch: 50% off standard input, output and cache rates (Astra batch: $4.00 in / $20.00 out) — https://developers.openai.com/api/docs/pricing — checked 2026-12-16
 
+
 ## Anthropic
 - Claude Fable 5.2 (flagship): input $8 / output $40 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Claude Opus 5.5: input $4 / output $20 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
@@ -41,3 +42,16 @@
 - Batch (Neon):input $1.50 / output $7.50 per 1M tokens, cached input $0.075(50% off standard)  — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
 - Batch (Hydrogen): input $0.75 / output $3.75 per 1M tokens, cached input $0.0375 (50% off standard)  — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
 - Batch (3.5 Flash-Lite): input $0.15 / output $1.25 per 1M tokens, cached input $0.015 (50% off standard)  — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+
+
+## Mistral
+- Mistral Large 4 (flagship): input $0.7 / output $2.1 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+- Mistral Small 4 (mid): input $0.15 / output $0.6 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+- Ministral 3 (3B) (smallest): input $0.1 / output $0.1 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+
+- Prompt caching (Large 4): cached input $0.07 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+- Prompt caching (Small 4, Ministral 3 3B): not listed on the official pricing page, treated as unavailable — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+
+- Batch (Small 4): input $0.075 / output $0.3 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+- Batch (Large 4):input $0.35 / output $1.05 per 1M tokens  — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+- Batch (Ministral 3 3B): input $0.05 / output $0.05 per 1M tokens  — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
