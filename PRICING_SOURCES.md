@@ -55,3 +55,14 @@
 - Batch (Small 4): input $0.075 / output $0.3 per 1M tokens — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
 - Batch (Large 4):input $0.35 / output $1.05 per 1M tokens  — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
 - Batch (Ministral 3 3B): input $0.05 / output $0.05 per 1M tokens  — https://docs.mistral.ai/inference/pricing — checked 2026-12-16
+
+## DeepSeek
+- deepseek-v4-pro (flagship), peak: input cache miss $1.32 / output $3.96 per 1M tokens; off-peak: $0.66 / $1.98 — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-16
+- deepseek-flash (smallest), peak: input cache miss $0.30 / output $1.2 per 1M tokens; off-peak: $0.15 / $0.6 — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-16
+
+- Prompt caching (v4-pro): cache hit $0.044 peak / $0.022 off-peak per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-16
+- Prompt caching (flash): cache hit $0.006 peak / $0.003 off-peak per 1M tokens — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-16
+
+- Batch: not listed on the official pricing page — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-16
+
+- Note: DeepSeek lists only two models, so there is no mid-tier. Engine uses peak price as list price (conservative).
