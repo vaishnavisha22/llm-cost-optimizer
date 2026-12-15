@@ -66,3 +66,14 @@
 - Batch: not listed on the official pricing page — https://api-docs.deepseek.com/quick_start/pricing/ — checked 2026-12-16
 
 - Note: DeepSeek lists only two models, so there is no mid-tier. Engine uses peak price as list price (conservative).
+
+## Open-weight (hosted on Together AI)
+- Muse Spark Open 816B A42B (flagship): input $1.25 / output $4.25 per 1M tokens — https://www.together.ai/pricing — checked 2026-12-16
+- Muse Glimmer 30B (smallest): input $0.35 / output $1.50 per 1M tokens — https://www.together.ai/pricing — checked 2026-12-16
+
+- Prompt caching (Muse Spark Open): cached input $0.15 per 1M tokens — https://www.together.ai/pricing — checked 2026-12-16
+- Prompt caching (Muse Glimmer): cached input $0.04 per 1M tokens — https://www.together.ai/pricing — checked 2026-12-16
+
+- Batch: not checked yet — https://www.together.ai/pricing — checked 2026-12-16
+
+- Note: Groq lists its Llama models as contact-sales, so Together AI's published prices are used instead. Only two open-weight tiers are included (no verified mid-tier).
