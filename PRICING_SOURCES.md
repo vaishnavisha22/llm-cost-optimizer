@@ -15,8 +15,29 @@
 - Claude Opus 5.5: input $4 / output $20 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Claude Sonnet 5.5 (mid): input $2 / output $10 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Claude Haiku 5.5 (smallest): input $0.10 (prompts ≤100K) / $0.50 (>100K), output $0.50(prompts<100k)/ $2.50 (prompts>100k) per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
+
 - Prompt caching (Fable): read $0.20 / write $10 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Prompt caching (Opus): read $0.20 / write $5 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Prompt caching (Sonnet): read $0.10 / write $2.50 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Prompt caching (Haiku, ≤100K): read $0.01 / write $0.125 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
+
 - Batch: 50% off input and output — https://claude.com/pricing#api — checked 2026-12-16
+
+
+## Google (Gemini)
+- Gemini 4 Carbon (flagship): input $4.00 / output $20.00 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+- Gemini 4 Neon: input $3.00 / output $15.00 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+- Gemini 4 Hydrogen: input $1.50 / output $7.50 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+- Gemini 3.5 Flash-Lite (smallest): input $0.30 / output $2.50 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+
+
+- Prompt caching (Carbon): $0.20 per 1M tokens, implicit caching only — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+- Prompt caching (Neon): $0.15 per 1M tokens, implicit caching only — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+- Prompt caching (Hydrogen): $0.075 per 1M tokens — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+- Prompt caching (3.5 Flash-Lite): $0.03 per 1M tokens; storage $1.00 per 1M tokens per hour — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+
+
+- Batch (Carbon): input $2.00 / output $10.00 per 1M tokens, cached input $0.10 (50% off standard) — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+- Batch (Neon):input $1.50 / output $7.50 per 1M tokens, cached input $0.075(50% off standard)  — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+- Batch (Hydrogen): input $0.75 / output $3.75 per 1M tokens, cached input $0.0375 (50% off standard)  — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
+- Batch (3.5 Flash-Lite): input $0.15 / output $1.25 per 1M tokens, cached input $0.015 (50% off standard)  — https://ai.google.dev/gemini-api/docs/pricing — checked 2026-12-16
