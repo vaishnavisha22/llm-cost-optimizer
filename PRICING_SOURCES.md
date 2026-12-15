@@ -14,7 +14,7 @@
 - Claude Fable 5.2 (flagship): input $8 / output $40 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Claude Opus 5.5: input $4 / output $20 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Claude Sonnet 5.5 (mid): input $2 / output $10 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
-- Claude Haiku 5.5 (smallest): input $0.10 (prompts ≤100K) / $0.50 (>100K), output $__ per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
+- Claude Haiku 5.5 (smallest): input $0.10 (prompts ≤100K) / $0.50 (>100K), output $0.50(prompts<100k)/ $2.50 (prompts>100k) per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Prompt caching (Fable): read $0.20 / write $10 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Prompt caching (Opus): read $0.20 / write $5 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
 - Prompt caching (Sonnet): read $0.10 / write $2.50 per 1M tokens — https://claude.com/pricing#api — checked 2026-12-16
