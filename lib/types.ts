@@ -27,3 +27,12 @@ export interface ModelPricing {
   checkedOn: string;
   notes?: string;
 }
+
+/** One line of a user's workload, e.g. "support chat on Model A". */
+export interface WorkloadLine {
+  id: string;
+  modelId: string;
+  requestsPerMonth: number;
+  inputTokensPerRequest: number;
+  outputTokensPerRequest: number;
+}

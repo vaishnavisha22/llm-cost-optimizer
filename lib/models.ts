@@ -1,3 +1,26 @@
+// import type { ModelPricing } from "./types";
+
+// const CHECKED = "2026-12-16";
+// const OPENAI_URL = "https://developers.openai.com/api/docs/pricing";
+// const ANTHROPIC_URL = "https://claude.com/pricing#api";
+// const GOOGLE_URL = "https://ai.google.dev/gemini-api/docs/pricing";
+// const MISTRAL_URL = "https://docs.mistral.ai/inference/pricing";
+// const DEEPSEEK_URL = "https://api-docs.deepseek.com/quick_start/pricing/";
+// const TOGETHER_URL = "https://www.together.ai/pricing";
+
+// export const MODELS: ModelPricing[] = [
+//   // ---------- OpenAI ----------
+
+// // export const OPENAI_URL = "https://developers.openai.com/api/docs/pricing";
+// // export const ANTHROPIC_URL = "https://claude.com/pricing#api";
+// // export const GOOGLE_URL = "https://ai.google.dev/gemini-api/docs/pricing";
+// // export const MISTRAL_URL = "https://docs.mistral.ai/inference/pricing";
+// // export const DEEPSEEK_URL = "https://api-docs.deepseek.com/quick_start/pricing/";
+// // export const TOGETHER_URL = "https://www.together.ai/pricing";
+
+// ]
+
+
 import type { ModelPricing } from "./types";
 
 const CHECKED = "2026-12-16";
