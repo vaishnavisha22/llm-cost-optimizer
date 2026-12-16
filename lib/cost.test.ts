@@ -31,3 +31,8 @@ describe("monthlyCost", () => {
     expect(monthlyCost(luna, line)).toBe(0);
   });
 });
+
+function clamp01(x: number): number {
+  return Math.min(1, Math.max(0, x));
+}
+

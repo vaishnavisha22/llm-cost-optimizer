@@ -37,3 +37,52 @@ export function cachingSavings(model: ModelPricing, line: WorkloadLine): number 
 
   return Math.max(0, (normalCost - cachedCost) / 1_000_000);
 }
+
+
+function clamp01(x: number): number {
+  return Math.min(1, Math.max(0, x));
+}
+
+/**
+ * Monthly savings from batch pricing.
+ * costBeforeBatch is the cost left AFTER earlier levers (e.g. caching),
+ * so the same dollars are never discounted twice.
+ * Returns 0 if the model has no listed batch discount.
+ */
+export function batchSavings(
+  model: ModelPricing,
+  line: WorkloadLine,
+  costBeforeBatch: number
+): number {
+  const share = clamp01(line.batchableShare ?? 0);
+  if (share === 0 || model.batchDiscount === undefined) return 0;
+  return costBeforeBatch * share * model.batchDiscount;
+}
+
+export interface LeverBreakdown {
+  currentCost: number;
+  cachingSavings: number;
+  batchSavings: number;
+  totalSavings: number;
+  optimizedCost: number;
+}
+
+/** Applies caching first, then batch on what is left. */
+export function applyCachingThenBatch(
+  model: ModelPricing,
+  line: WorkloadLine
+): LeverBreakdown {
+  const currentCost = monthlyCost(model, line);
+  const caching = cachingSavings(model, line);
+  const afterCaching = currentCost - caching;
+  const batch = batchSavings(model, line, afterCaching);
+  const totalSavings = caching + batch;
+  return {
+    currentCost,
+    cachingSavings: caching,
+    batchSavings: batch,
+    totalSavings,
+    optimizedCost: currentCost - totalSavings,
+  };
+}
+
