@@ -28,6 +28,15 @@ export interface ModelPricing {
   notes?: string;
 }
 
+// /** One line of a user's workload, e.g. "support chat on Model A". */
+// export interface WorkloadLine {
+//   id: string;
+//   modelId: string;
+//   requestsPerMonth: number;
+//   inputTokensPerRequest: number;
+//   outputTokensPerRequest: number;
+// }
+
 /** One line of a user's workload, e.g. "support chat on Model A". */
 export interface WorkloadLine {
   id: string;
@@ -35,4 +44,8 @@ export interface WorkloadLine {
   requestsPerMonth: number;
   inputTokensPerRequest: number;
   outputTokensPerRequest: number;
+  /** Share of input tokens that is a repeated prefix, 0 to 1. Missing = 0. */
+  cachedPrefixShare?: number;
+  /** Share of requests that can wait up to 24h, 0 to 1. Missing = 0. */
+  batchableShare?: number;
 }

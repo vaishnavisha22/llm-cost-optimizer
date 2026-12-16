@@ -13,3 +13,27 @@ export function monthlyCost(model: ModelPricing, line: WorkloadLine): number {
     1_000_000
   );
 }
+
+/** Assumed share of cached-prefix tokens served as cache reads. The rest pay the cache-write price. */
+export const ASSUMED_CACHE_HIT_RATE = 0.9;
+
+/**
+ * Monthly savings from prompt caching on this model.
+ * Returns 0 if the model has no listed cache price or the line has no repeated prefix.
+ * Never negative: if caching would cost more, savings are 0.
+ */
+export function cachingSavings(model: ModelPricing, line: WorkloadLine): number {
+  const share = line.cachedPrefixShare ?? 0;
+  if (share <= 0 || model.cachedInputPerM === undefined) return 0;
+
+  const prefixTokens =
+    line.requestsPerMonth * line.inputTokensPerRequest * share;
+  const normalCost = prefixTokens * model.inputPerM;
+
+  const writePrice = model.cacheWritePerM ?? model.inputPerM;
+  const hit = ASSUMED_CACHE_HIT_RATE;
+  const cachedCost =
+    prefixTokens * (hit * model.cachedInputPerM + (1 - hit) * writePrice);
+
+  return Math.max(0, (normalCost - cachedCost) / 1_000_000);
+}
