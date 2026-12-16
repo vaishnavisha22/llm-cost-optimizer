@@ -7,7 +7,9 @@
 
 ## Day 2 — 2026-12-16
 **Hours worked:** 2 hours 30 mins
+
 **Shipped today:** Collected official pricing for all six providers (OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and open-weight models on Together AI) into PRICING_SOURCES.md. For each model I recorded input, output, cache and batch prices, with the official URL and the date checked. Picked a flagship, mid and smallest model per provider where the provider offers them.
+
 **Learned:** Pricing is more complex than one input and one output number. OpenAI charges for cache writes as well as reads. Gemini 3.x models charge hourly cache storage, while the Gemini 4 models only have implicit caching. DeepSeek has peak and off-peak prices. Some Gemini prices change on 2027-01-01. Batch is usually 50% off, but I confirmed it per model instead of assuming. When a model has no cache or batch price listed, I treat that lever as unavailable instead of inventing savings.
 **Stuck on:**
 - Screenshots from Google's AI summary and third-party sites (CostGoat, blogs) are not official sources, so I re-checked prices on each provider's own page.
