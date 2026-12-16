@@ -24,3 +24,34 @@ Index version used: __ (check on the site)
 | DeepSeek V4.1 Flash | max(1214) | 41 | https://artificialanalysis.ai/leaderboards/models | 2026-12-16 |
 | Muse Spark Open 816B | extra high | 25 | https://artificialanalysis.ai/leaderboards/models | 2026-12-16 |
 | Muse Glimmer 30B | high | 6 | https://artificialanalysis.ai/leaderboards/models | 2026-12-16 |
+
+
+## Tier bands (judgment)
+
+The Intelligence Index gives one overall score per model. The tier bands below are my own judgment, not part of the benchmark.
+
+| Tier | Index score |
+|---|---|
+| 1 (frontier) | 55 or more |
+| 2 (strong) | 35 to 54 |
+| 3 (capable) | 20 to 34 |
+| 4 (basic) | below 20 |
+
+## Minimum tier per task (judgment)
+
+| Task | Must stay frontier | Good enough | Cheapest that works |
+|---|---|---|---|
+| chat | 1 | 3 | 3 |
+| classification | 1 | 3 | 4 |
+| summarisation | 1 | 3 | 3 |
+| code | 1 | 2 | 3 |
+| rag | 1 | 2 | 3 |
+| agentic | 1 | 2 | 2 |
+
+Simple tasks (classification, summarisation, chat) accept lower tiers. Code, RAG and agentic tasks need stronger models. The cutoffs are somewhat arbitrary: for example, Sonnet 5.5 (55) is Tier 1 while Hydrogen (54) is Tier 2.
+
+## Limits
+
+- Scores are for the reasoning setting shown in the Variant column. Higher reasoning settings use more output tokens, so real cost can be higher than the list-price estimate.
+- Models without a listed score (Ministral 3 3B) are never recommended.
+- The index is a general score. It does not measure each task type separately.

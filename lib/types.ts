@@ -48,4 +48,19 @@ export interface WorkloadLine {
   cachedPrefixShare?: number;
   /** Share of requests that can wait up to 24h, 0 to 1. Missing = 0. */
   batchableShare?: number;
+    /** What the workload does. Missing = "chat". */
+  taskType?: TaskType;
+  /** How much quality the user needs. Missing = "good-enough". */
+  quality?: QualityNeed;
+
 }
+
+export type TaskType =
+  | "chat"
+  | "classification"
+  | "summarisation"
+  | "code"
+  | "rag"
+  | "agentic";
+
+export type QualityNeed = "frontier" | "good-enough" | "cheapest";
