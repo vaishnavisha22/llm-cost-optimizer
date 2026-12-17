@@ -6,6 +6,12 @@ import { getSupabase } from "../../../lib/supabase";
 import type { WorkloadLine } from "../../../lib/types";
 import Results from "../../Results";
 
+export const metadata = {
+  title: "LLM cost report",
+  description: "A shared LLM cost report: models, volumes and potential savings.",
+  twitter: { card: "summary_large_image" },
+};
+
 type Params = Promise<{ id: string }>;
 
 async function ReportContent({ params }: { params: Params }) {
