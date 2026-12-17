@@ -1,15 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { optimizeWorkload } from "../../../lib/optimize";
 import { getSupabase } from "../../../lib/supabase";
 import type { WorkloadLine } from "../../../lib/types";
 import Results from "../../Results";
 
-export default async function ReportPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
+type Params = Promise<{ id: string }>;
+
+async function ReportContent({ params }: { params: Params }) {
   const { id } = await params;
 
   const { data } = await getSupabase()
@@ -27,14 +26,20 @@ export default async function ReportPage({
     notFound();
   }
 
+  return <Results result={result} lines={lines} />;
+}
+
+export default function ReportPage({ params }: { params: Params }) {
   return (
     <main className="mx-auto max-w-4xl p-6">
       <h1 className="text-3xl font-bold">LLM cost report</h1>
       <p className="mt-1 text-gray-600">
         A shared workload report. Models, volumes and savings only.
       </p>
-      <Results result={result} lines={lines} />
-            <p className="mt-8">
+      <Suspense fallback={<p className="mt-8">Loading report…</p>}>
+        <ReportContent params={params} />
+      </Suspense>
+      <p className="mt-8">
         <Link href="/" className="underline">
           Run your own report
         </Link>
