@@ -2,9 +2,11 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
+import type { IntakeLine } from "../lib/intake";
 import { MODELS } from "../lib/models";
 import { optimizeWorkload } from "../lib/optimize";
 import type { QualityNeed, TaskType, WorkloadLine } from "../lib/types";
+import IntakeBox from "./IntakeBox";
 import Results from "./Results";
 
 const STORAGE_KEY = "llm-cost-optimizer:lines:v1";
@@ -80,9 +82,14 @@ function Hero() {
   );
 }
 
+function InferredBadge() {
+  return <span className="badge-inferred">inferred</span>;
+}
+
 function NumberField(props: {
   label: string;
   value: number;
+  inferred?: boolean;
   onChange: (v: number) => void;
 }) {
   const id = useId();
@@ -90,6 +97,7 @@ function NumberField(props: {
     <div className="flex flex-col gap-1">
       <label htmlFor={id} className="field-label">
         {props.label}
+        {props.inferred && <InferredBadge />}
       </label>
       <input
         id={id}
@@ -106,6 +114,7 @@ function NumberField(props: {
 function SelectField(props: {
   label: string;
   value: string;
+  inferred?: boolean;
   options: { value: string; label: string }[];
   onChange: (v: string) => void;
 }) {
@@ -114,6 +123,7 @@ function SelectField(props: {
     <div className="flex flex-col gap-1">
       <label htmlFor={id} className="field-label">
         {props.label}
+        {props.inferred && <InferredBadge />}
       </label>
       <select
         id={id}
@@ -133,6 +143,8 @@ function SelectField(props: {
 
 function Calculator() {
   const [lines, setLines] = useState<WorkloadLine[]>(loadLines);
+  const [inferred, setInferred] = useState<Record<string, string[]>>({});
+  const [confirmed, setConfirmed] = useState(true);
   const router = useRouter();
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
@@ -148,6 +160,18 @@ function Calculator() {
 
   function update(id: string, patch: Partial<WorkloadLine>) {
     setLines((prev) => prev.map((l) => (l.id === id ? { ...l, ...patch } : l)));
+    // A value the user edits is no longer a guess.
+    setInferred((prev) => {
+      const current = prev[id];
+      if (!current) return prev;
+      return { ...prev, [id]: current.filter((k) => !(k in patch)) };
+    });
+  }
+
+  function applyIntake(items: IntakeLine[]) {
+    setLines(items.map((i) => i.line));
+    setInferred(Object.fromEntries(items.map((i) => [i.line.id, i.inferred])));
+    setConfirmed(false);
   }
 
   async function saveReport() {
@@ -180,72 +204,98 @@ function Calculator() {
     <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <Hero />
 
+      <IntakeBox onApply={applyIntake} />
+
+      {!confirmed && (
+        <div className="callout callout-info mb-5" role="status">
+          <h2 className="font-semibold">Check what the AI filled in</h2>
+          <p className="mt-1 text-sm">
+            Values marked <span className="badge-inferred">inferred</span> are guesses or defaults.
+            Fix anything that is wrong below. No cost is shown until you confirm.
+          </p>
+          <button type="button" onClick={() => setConfirmed(true)} className="btn-primary mt-3">
+            Looks right, show my savings
+          </button>
+        </div>
+      )}
+
       <div className="flex flex-col gap-5">
-        {lines.map((line, index) => (
-          <section key={line.id} className="card">
-            <div className="mb-4 flex items-center justify-between">
-              <h2 className="text-lg font-semibold">Workload line {index + 1}</h2>
-              {lines.length > 1 && (
-                <button
-                  type="button"
-                  onClick={() => setLines((p) => p.filter((l) => l.id !== line.id))}
-                  className="link-danger"
-                >
-                  Remove
-                </button>
-              )}
-            </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <SelectField
-                label="Current model"
-                value={line.modelId}
-                options={MODELS.map((m) => ({ value: m.id, label: m.name }))}
-                onChange={(v) => update(line.id, { modelId: v })}
-              />
-              <SelectField
-                label="Task type"
-                value={line.taskType ?? "chat"}
-                options={TASKS}
-                onChange={(v) => update(line.id, { taskType: v as TaskType })}
-              />
-              <SelectField
-                label="Quality requirement"
-                value={line.quality ?? "good-enough"}
-                options={QUALITY}
-                onChange={(v) => update(line.id, { quality: v as QualityNeed })}
-              />
-              <NumberField
-                label="Requests per month"
-                value={line.requestsPerMonth}
-                onChange={(v) => update(line.id, { requestsPerMonth: v })}
-              />
-              <NumberField
-                label="Avg input tokens per request"
-                value={line.inputTokensPerRequest}
-                onChange={(v) => update(line.id, { inputTokensPerRequest: v })}
-              />
-              <NumberField
-                label="Avg output tokens per request"
-                value={line.outputTokensPerRequest}
-                onChange={(v) => update(line.id, { outputTokensPerRequest: v })}
-              />
-              <NumberField
-                label="% of input that is a repeated prefix"
-                value={Math.round((line.cachedPrefixShare ?? 0) * 100)}
-                onChange={(v) =>
-                  update(line.id, { cachedPrefixShare: Math.min(100, v) / 100 })
-                }
-              />
-              <NumberField
-                label="% of requests that can wait 24h"
-                value={Math.round((line.batchableShare ?? 0) * 100)}
-                onChange={(v) =>
-                  update(line.id, { batchableShare: Math.min(100, v) / 100 })
-                }
-              />
-            </div>
-          </section>
-        ))}
+        {lines.map((line, index) => {
+          const inf = new Set(inferred[line.id] ?? []);
+          return (
+            <section key={line.id} className="card">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="text-lg font-semibold">Workload line {index + 1}</h2>
+                {lines.length > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => setLines((p) => p.filter((l) => l.id !== line.id))}
+                    className="link-danger"
+                  >
+                    Remove
+                  </button>
+                )}
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <SelectField
+                  label="Current model"
+                  value={line.modelId}
+                  inferred={inf.has("modelId")}
+                  options={MODELS.map((m) => ({ value: m.id, label: m.name }))}
+                  onChange={(v) => update(line.id, { modelId: v })}
+                />
+                <SelectField
+                  label="Task type"
+                  value={line.taskType ?? "chat"}
+                  inferred={inf.has("taskType")}
+                  options={TASKS}
+                  onChange={(v) => update(line.id, { taskType: v as TaskType })}
+                />
+                <SelectField
+                  label="Quality requirement"
+                  value={line.quality ?? "good-enough"}
+                  inferred={inf.has("quality")}
+                  options={QUALITY}
+                  onChange={(v) => update(line.id, { quality: v as QualityNeed })}
+                />
+                <NumberField
+                  label="Requests per month"
+                  value={line.requestsPerMonth}
+                  inferred={inf.has("requestsPerMonth")}
+                  onChange={(v) => update(line.id, { requestsPerMonth: v })}
+                />
+                <NumberField
+                  label="Avg input tokens per request"
+                  value={line.inputTokensPerRequest}
+                  inferred={inf.has("inputTokensPerRequest")}
+                  onChange={(v) => update(line.id, { inputTokensPerRequest: v })}
+                />
+                <NumberField
+                  label="Avg output tokens per request"
+                  value={line.outputTokensPerRequest}
+                  inferred={inf.has("outputTokensPerRequest")}
+                  onChange={(v) => update(line.id, { outputTokensPerRequest: v })}
+                />
+                <NumberField
+                  label="% of input that is a repeated prefix"
+                  value={Math.round((line.cachedPrefixShare ?? 0) * 100)}
+                  inferred={inf.has("cachedPrefixShare")}
+                  onChange={(v) =>
+                    update(line.id, { cachedPrefixShare: Math.min(100, v) / 100 })
+                  }
+                />
+                <NumberField
+                  label="% of requests that can wait 24h"
+                  value={Math.round((line.batchableShare ?? 0) * 100)}
+                  inferred={inf.has("batchableShare")}
+                  onChange={(v) =>
+                    update(line.id, { batchableShare: Math.min(100, v) / 100 })
+                  }
+                />
+              </div>
+            </section>
+          );
+        })}
         <button
           type="button"
           onClick={() => setLines((p) => [...p, newLine()])}
@@ -255,29 +305,26 @@ function Calculator() {
         </button>
       </div>
 
-      {result && <Results result={result} lines={lines} />}
+      {result && confirmed && <Results result={result} lines={lines} />}
 
-      <section className="card mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="font-semibold">Happy with these numbers?</h2>
-          <p className="muted text-sm">Save the report to get a link you can share.</p>
-        </div>
-        <div>
-          <button
-            type="button"
-            onClick={saveReport}
-            disabled={saving}
-            className="btn-primary"
-          >
-            {saving ? "Saving…" : "Save report and get a shareable link"}
-          </button>
-          {saveError && (
-            <p role="alert" className="error-text mt-2 text-sm">
-              {saveError}
-            </p>
-          )}
-        </div>
-      </section>
+      {confirmed && (
+        <section className="card mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="font-semibold">Happy with these numbers?</h2>
+            <p className="muted text-sm">Save the report to get a link you can share.</p>
+          </div>
+          <div>
+            <button type="button" onClick={saveReport} disabled={saving} className="btn-primary">
+              {saving ? "Saving…" : "Save report and get a shareable link"}
+            </button>
+            {saveError && (
+              <p role="alert" className="error-text mt-2 text-sm">
+                {saveError}
+              </p>
+            )}
+          </div>
+        </section>
+      )}
     </main>
   );
 }
