@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { optimizeWorkload } from "../../../lib/optimize";
 import { getSupabase } from "../../../lib/supabase";
@@ -33,10 +34,10 @@ export default async function ReportPage({
         A shared workload report. Models, volumes and savings only.
       </p>
       <Results result={result} lines={lines} />
-      <p className="mt-8">
-        <a href="/" className="underline">
+            <p className="mt-8">
+        <Link href="/" className="underline">
           Run your own report
-        </a>
+        </Link>
       </p>
     </main>
   );
