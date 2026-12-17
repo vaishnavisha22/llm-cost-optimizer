@@ -45,10 +45,35 @@
 
 
 ## Day 3 — 2026-12-17
-**Hours worked:** counting
+
+**Hours worked:** 3
 **Shipped today:**
 - Added a GitHub Actions workflow (.github/workflows/ci.yml) that runs lint, type-check and tests on every push to main. The latest commit shows green checks.
-- Fixed the first CI failures so the workflow passes.
-**Learned:** My laptop type-check passed because the .next folder already had Next.js generated types, but a fresh CI machine does not have them. CI showed a problem my laptop hid. PowerShell and cmd also use different commands for deleting folders.
-**Stuck on:** CI failed with "Cannot find name 'LayoutProps'" in app/layout.tsx. I replaced the generated type with an explicit children type.
-**Tomorrow:** Save reports in Supabase, give each report a public URL, and start the share page.
+- Created the Supabase project and two tables: `reports` (models, volumes and savings, which are public) and `leads` (email and company, never public). Row level security is on and only the server's service role can read or write.
+- Built POST /api/reports: it validates the workload with Zod, recomputes the savings on the server instead of trusting the browser, and stores the report under a random short id.
+- Built the public report page at /r/[id]. It shows models, volumes and savings only, with no email or company.
+- Added a dynamic Open Graph image for each report that shows the yearly savings figure, plus Twitter card tags.
+- Added a "Save report and get a shareable link" button to the calculator.
+- Added a quality warning under each downgrade recommendation: benchmarks are general scores, so the user should test the cheaper model on their own prompts before switching.
+- Deployed to Vercel with the Supabase environment variables. The live URL is https://llm-cost-optimizer-beta.vercel.app
+-Raised the minimum tier for chat at 'good enough' from 3 to 2, so cheap-but-weak models are not suggested.
+
+**Learned:**
+- My laptop type-check passed because the .next folder already held Next.js generated types, but a fresh CI machine does not have them. CI showed a problem my laptop hid.
+- `npm run build` catches errors that `tsc` and lint do not, such as Next.js requiring data fetching to sit inside Suspense. I now run lint, tsc, tests and build before each commit.
+- A Supabase table created with SQL does not give the service role permission by default. It needs explicit GRANT statements. I kept the browser roles without any access on purpose.
+- Supabase has a publishable key (safe for browsers) and a secret key (server only). Mixing them up gives "Invalid API key".
+- Always return JSON from an API route, even on failure, so the page can show a clear message.
+
+**Stuck on:**
+- CI failed with "Cannot find name 'LayoutProps'" in app/layout.tsx. I replaced the generated type with an explicit children type.
+- CI failed again on an `<a>` tag used for an internal link. Fixed with next/link.
+- Saving a report failed four times in a row, each with a different cause: the Supabase key was pasted into the URL variable, the publishable key was used instead of the secret key, the service role had no GRANT on the tables, and the share page fetched data outside Suspense.
+- The first Vercel build failed with the same Suspense error from an older commit. The fixed commit built fine.
+
+**Assumptions:**
+- Report ids are 8-character random strings. Anyone with the link can view that report, but the link is not guessable.
+- The public report never includes email or company. Those live only in the `leads` table.
+- Resend without a verified domain can only email my own address, so email testing will use that.
+
+**Tomorrow:** Add the email capture form (email, optional company, role and spend band) with Resend, add the plain-English intake with Zod validation and a manual fallback, and add rate limiting and a daily spend cap.
