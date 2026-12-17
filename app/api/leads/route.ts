@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { z } from "zod";
+import { LIMITS } from "../../../lib/limits";
 import { optimizeWorkload } from "../../../lib/optimize";
+import { allow, clientKey } from "../../../lib/ratelimit";
 import { getSupabase } from "../../../lib/supabase";
 import type { WorkloadLine } from "../../../lib/types";
 
@@ -51,6 +53,13 @@ async function sendReportEmail(
 }
 
 export async function POST(request: Request) {
+  if (!(await allow("leads-ip", clientKey(request), LIMITS.leadsPerIpPerHour, 3600))) {
+    return NextResponse.json(
+      { error: "Too many requests. Please try again later." },
+      { status: 429 }
+    );
+  }
+
   let json: unknown;
   try {
     json = await request.json();

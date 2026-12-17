@@ -1,15 +1,20 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { MAX_INTAKE_CHARS, buildSystemPrompt, parseIntake } from "../../../lib/intake";
+import { LIMITS } from "../../../lib/limits";
+import { allow, clientKey } from "../../../lib/ratelimit";
 
 const bodySchema = z.object({ text: z.string().trim().min(10).max(MAX_INTAKE_CHARS) });
 
 const MODEL = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
 const TIMEOUT_MS = 15_000;
 
-function unavailable(status: number) {
+function unavailable(status: number, error?: string) {
   return NextResponse.json(
-    { error: "AI intake is unavailable right now. Please use the form below.", fallback: true },
+    {
+      error: error ?? "AI intake is unavailable right now. Please use the form below.",
+      fallback: true,
+    },
     { status }
   );
 }
@@ -31,6 +36,20 @@ export async function POST(request: Request) {
 
   const key = process.env.GEMINI_API_KEY;
   if (!key) return unavailable(503);
+
+  // Per-IP limit first, so a blocked caller never uses up the shared daily cap.
+  if (!(await allow("intake-ip", clientKey(request), LIMITS.intakePerIpPerHour, 3600))) {
+    return unavailable(
+      429,
+      "You have used AI intake several times this hour. Please use the form below or try again later."
+    );
+  }
+  if (!(await allow("intake-day", "all", LIMITS.intakeDaily, 86400))) {
+    return unavailable(
+      429,
+      "AI intake has reached today's limit. The form below works as usual."
+    );
+  }
 
   try {
     const res = await fetch(
