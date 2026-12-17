@@ -5,6 +5,7 @@ import { optimizeWorkload } from "../../../lib/optimize";
 import { getSupabase } from "../../../lib/supabase";
 import type { WorkloadLine } from "../../../lib/types";
 import Results from "../../Results";
+import LeadForm from "./LeadForm";
 
 export const metadata = {
   title: "LLM cost report",
@@ -32,7 +33,12 @@ async function ReportContent({ params }: { params: Params }) {
     notFound();
   }
 
-  return <Results result={result} lines={lines} />;
+  return (
+    <>
+      <Results result={result} lines={lines} />
+      <LeadForm reportId={id} monthlySavings={result.monthlySavings} />
+    </>
+  );
 }
 
 export default function ReportPage({ params }: { params: Params }) {
