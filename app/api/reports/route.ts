@@ -49,6 +49,7 @@ export async function POST(request: Request) {
   });
 
   if (error) {
+     console.error("Supabase insert failed:", error);
     return NextResponse.json({ error: "Could not save the report" }, { status: 500 });
   }
   return NextResponse.json({ id });
