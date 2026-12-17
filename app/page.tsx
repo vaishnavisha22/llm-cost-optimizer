@@ -1,5 +1,5 @@
 "use client";
-
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 import { MODELS } from "../lib/models";
 import { optimizeWorkload } from "../lib/optimize";
@@ -118,6 +118,28 @@ function SelectField(props: {
 function Calculator() {
   const [lines, setLines] = useState<WorkloadLine[]>(loadLines);
 
+    const router = useRouter();
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+
+  async function saveReport() {
+    setSaving(true);
+    setSaveError("");
+    try {
+      const res = await fetch("/api/reports", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lines }),
+      });
+      const data = (await res.json()) as { id?: string; error?: string };
+      if (!res.ok || !data.id) throw new Error(data.error ?? "Could not save the report");
+      router.push(`/r/${data.id}`);
+    } catch (e) {
+      setSaveError(e instanceof Error ? e.message : "Could not save the report");
+      setSaving(false);
+    }
+  }
+
   // Save on every change so the form survives reloads.
   useEffect(() => {
     try {
@@ -222,6 +244,22 @@ function Calculator() {
       </div>
 
       {result && <Results result={result} lines={lines} />}
+            <div className="mt-6">
+        <button
+          type="button"
+          onClick={saveReport}
+          disabled={saving}
+          className="rounded bg-black px-4 py-2 text-white disabled:opacity-50"
+        >
+          {saving ? "Saving…" : "Save report and get a shareable link"}
+        </button>
+        {saveError && (
+          <p role="alert" className="mt-2 text-red-700">
+            {saveError}
+          </p>
+        )}
+      </div>
+
     </main>
   );
 }
