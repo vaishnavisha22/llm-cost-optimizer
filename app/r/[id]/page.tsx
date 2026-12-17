@@ -34,25 +34,28 @@ async function ReportContent({ params }: { params: Params }) {
   }
 
   return (
-    <>
-      <Results result={result} lines={lines} />
-      <LeadForm reportId={id} monthlySavings={result.monthlySavings} />
-    </>
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <div className="min-w-0">
+        <Results result={result} lines={lines} />
+      </div>
+      <aside className="lg:sticky lg:top-6 lg:mt-10 lg:self-start">
+        <LeadForm reportId={id} monthlySavings={result.monthlySavings} />
+      </aside>
+    </div>
   );
 }
 
 export default function ReportPage({ params }: { params: Params }) {
   return (
-    <main className="mx-auto max-w-4xl p-6">
-      <h1 className="text-3xl font-bold">LLM cost report</h1>
-      <p className="mt-1 text-gray-600">
-        A shared workload report. Models, volumes and savings only.
-      </p>
-      <Suspense fallback={<p className="mt-8">Loading report…</p>}>
+    <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+      <p className="eyebrow">LLM Cost Optimizer</p>
+      <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">LLM cost report</h1>
+      <p className="muted mt-1">A shared workload report. Models, volumes and savings only.</p>
+      <Suspense fallback={<p className="muted mt-8">Loading report…</p>}>
         <ReportContent params={params} />
       </Suspense>
-      <p className="mt-8">
-        <Link href="/" className="underline">
+      <p className="mt-10">
+        <Link href="/" className="link">
           Run your own report
         </Link>
       </p>

@@ -12,7 +12,8 @@ const BANDS = [
 ];
 
 // Placeholder: Meterline is a fictional company, so this address is not real.
-const CALL_LINK = "mailto:hello@meterline.example?subject=Call%20about%20my%20LLM%20cost%20report";
+const CALL_LINK =
+  "mailto:hello@meterline.example?subject=Call%20about%20my%20LLM%20cost%20report";
 
 export default function LeadForm({
   reportId,
@@ -44,7 +45,10 @@ export default function LeadForm({
           website: String(f.get("website") ?? ""),
         }),
       });
-      const data = (await res.json().catch(() => ({}))) as { emailed?: boolean; error?: string };
+      const data = (await res.json().catch(() => ({}))) as {
+        emailed?: boolean;
+        error?: string;
+      };
       if (!res.ok) throw new Error(data.error ?? "Something went wrong");
       setEmailed(Boolean(data.emailed));
       setStatus("done");
@@ -56,17 +60,17 @@ export default function LeadForm({
 
   if (status === "done") {
     return (
-      <section className="mt-8 rounded border border-gray-300 p-4" aria-live="polite">
-        <h3 className="font-semibold">
+      <section className="card" aria-live="polite">
+        <h3 className="text-lg font-semibold">
           {emailed ? "Check your inbox" : "Saved. The email could not be sent right now"}
         </h3>
-        <p className="mt-1 text-sm">
+        <p className="muted mt-1 text-sm">
           {emailed
             ? "We sent you a link to this report. Look in spam if you do not see it."
             : "Your report is saved at this page's link, so you can bookmark it."}
         </p>
         {monthlySavings > 1000 && (
-          <a href={CALL_LINK} className="mt-3 inline-block rounded bg-black px-4 py-2 text-white">
+          <a href={CALL_LINK} className="btn-primary mt-4">
             Book a call with Meterline
           </a>
         )}
@@ -75,44 +79,69 @@ export default function LeadForm({
   }
 
   return (
-    <section className="mt-8 rounded border border-gray-300 p-4">
-      <h3 className="font-semibold">Email me this report</h3>
-      <p className="mt-1 text-sm text-gray-700">
+    <section className="card">
+      <h3 className="text-lg font-semibold">Email me this report</h3>
+      <p className="muted mt-1 text-sm">
         Your email is stored privately and never appears on the shared page.
       </p>
-      <form onSubmit={onSubmit} className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <form onSubmit={onSubmit} className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="flex flex-col gap-1 sm:col-span-2">
-          <label htmlFor={`${uid}-email`} className="text-sm font-medium">Email</label>
-          <input id={`${uid}-email`} name="email" type="email" required autoComplete="email"
-            className="rounded border border-gray-300 px-2 py-1" />
+          <label htmlFor={`${uid}-email`} className="field-label">
+            Email
+          </label>
+          <input
+            id={`${uid}-email`}
+            name="email"
+            type="email"
+            required
+            autoComplete="email"
+            className="input"
+          />
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${uid}-company`} className="text-sm font-medium">Company (optional)</label>
-          <input id={`${uid}-company`} name="company" maxLength={100} autoComplete="organization"
-            className="rounded border border-gray-300 px-2 py-1" />
+          <label htmlFor={`${uid}-company`} className="field-label">
+            Company (optional)
+          </label>
+          <input
+            id={`${uid}-company`}
+            name="company"
+            maxLength={100}
+            autoComplete="organization"
+            className="input"
+          />
         </div>
         <div className="flex flex-col gap-1">
-          <label htmlFor={`${uid}-role`} className="text-sm font-medium">Role (optional)</label>
-          <input id={`${uid}-role`} name="role" maxLength={100}
-            className="rounded border border-gray-300 px-2 py-1" />
+          <label htmlFor={`${uid}-role`} className="field-label">
+            Role (optional)
+          </label>
+          <input id={`${uid}-role`} name="role" maxLength={100} className="input" />
         </div>
         <div className="flex flex-col gap-1 sm:col-span-2">
-          <label htmlFor={`${uid}-band`} className="text-sm font-medium">Monthly LLM spend (optional)</label>
-          <select id={`${uid}-band`} name="spendBand" className="rounded border border-gray-300 px-2 py-1">
+          <label htmlFor={`${uid}-band`} className="field-label">
+            Monthly LLM spend (optional)
+          </label>
+          <select id={`${uid}-band`} name="spendBand" className="input">
             {BANDS.map((b) => (
-              <option key={b.value} value={b.value}>{b.label}</option>
+              <option key={b.value} value={b.value}>
+                {b.label}
+              </option>
             ))}
           </select>
         </div>
         <div className="hidden" aria-hidden="true">
-          <label>Website <input name="website" tabIndex={-1} autoComplete="off" /></label>
+          <label>
+            Website <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
         </div>
         <div className="sm:col-span-2">
-          <button type="submit" disabled={status === "sending"}
-            className="rounded bg-black px-4 py-2 text-white disabled:opacity-50">
+          <button type="submit" disabled={status === "sending"} className="btn-primary">
             {status === "sending" ? "Sending…" : "Email me the report"}
           </button>
-          {error && <p role="alert" className="mt-2 text-red-700">{error}</p>}
+          {error && (
+            <p role="alert" className="error-text mt-2 text-sm">
+              {error}
+            </p>
+          )}
         </div>
       </form>
     </section>
