@@ -60,20 +60,21 @@ export default function Results({
     <section className="mt-8" aria-live="polite">
       <h2 className="text-xl font-semibold">Your results</h2>
 
-      <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded border border-gray-300 p-4">
-          <p className="text-sm text-gray-600">Current monthly spend</p>
-          <p className="text-2xl font-bold">{money.format(result.currentMonthly)}</p>
-        </div>
-        <div className="rounded border border-gray-300 p-4">
-          <p className="text-sm text-gray-600">Optimised monthly spend</p>
-          <p className="text-2xl font-bold">{money.format(result.optimizedMonthly)}</p>
-        </div>
-        <div className="rounded border border-green-700 bg-green-50 p-4">
-          <p className="text-sm text-gray-700">Annual savings</p>
-          <p className="text-2xl font-bold text-green-800">
-            {money.format(result.annualSavings)}
-          </p>
+          <div className="mt-3 rounded-2xl bg-[#0b1220] p-8 text-white">
+        <p className="text-sm uppercase tracking-wide text-green-300">Potential savings</p>
+        <p className="mt-1 text-5xl font-bold sm:text-7xl">
+          {money.format(result.annualSavings)}
+          <span className="text-2xl font-normal text-gray-300"> / year</span>
+        </p>
+        <div className="mt-6 grid grid-cols-2 gap-4 text-sm text-gray-300">
+          <div>
+            <p>Current monthly spend</p>
+            <p className="text-xl font-semibold text-white">{money.format(result.currentMonthly)}</p>
+          </div>
+          <div>
+            <p>Optimised monthly spend</p>
+            <p className="text-xl font-semibold text-white">{money.format(result.optimizedMonthly)}</p>
+          </div>
         </div>
       </div>
 
@@ -137,6 +138,12 @@ export default function Results({
                 You save {money.format(r.totalSavings)}/month.
               </p>
               <p className="text-sm text-gray-700">{reason(r, line)}</p>
+                            {r.modelLever === "downgrade" && (
+                <p className="mt-1 text-sm text-amber-800">
+                  Benchmarks are general scores. Test the cheaper model on your own prompts
+                  before switching, because quality on your task can differ.
+                </p>
+              )}
 
               <div className="mt-3 overflow-x-auto">
                 <table className="w-full text-left text-sm">

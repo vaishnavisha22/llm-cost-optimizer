@@ -40,7 +40,7 @@ export function modelTier(modelId: string): Tier | undefined {
 
 /** Worst tier (highest number) acceptable for each task and quality need. */
 export const MIN_TIER: Record<TaskType, Record<QualityNeed, Tier>> = {
-  chat: { frontier: 1, "good-enough": 3, cheapest: 3 },
+  chat: { frontier: 1, "good-enough": 2, cheapest: 3 },
   classification: { frontier: 1, "good-enough": 3, cheapest: 4 },
   summarisation: { frontier: 1, "good-enough": 3, cheapest: 3 },
   code: { frontier: 1, "good-enough": 2, cheapest: 3 },

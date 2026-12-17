@@ -41,7 +41,7 @@ The Intelligence Index gives one overall score per model. The tier bands below a
 
 | Task | Must stay frontier | Good enough | Cheapest that works |
 |---|---|---|---|
-| chat | 1 | 3 | 3 |
+| chat | 1 | 2 | 3 |
 | classification | 1 | 3 | 4 |
 | summarisation | 1 | 3 | 3 |
 | code | 1 | 2 | 3 |
