@@ -46,7 +46,7 @@
 
 ## Day 3 — 2026-12-17
 
-**Hours worked:** 3
+**Hours worked:** 5 
 **Shipped today:**
 - Added a GitHub Actions workflow (.github/workflows/ci.yml) that runs lint, type-check and tests on every push to main. The latest commit shows green checks.
 - Created the Supabase project and two tables: `reports` (models, volumes and savings, which are public) and `leads` (email and company, never public). Row level security is on and only the server's service role can read or write.
@@ -88,3 +88,21 @@
 - The "Book a call with Meterline" link is a placeholder because Meterline is fictional.
 
 **Tomorrow:**  Test the live site end to end, add the "tell me when prices drop" signup for already-efficient setups, run Lighthouse on mobile, write ARCHITECTURE.md, PROMPTS.md and TESTS.md while the code is fresh, and talk to real people for the customer conversations.
+
+
+## Day 4 — 2026-12-18
+**Hours worked:** X
+**Shipped today:**
+- Added supabase/schema.sql with the three tables (reports, leads, api_usage), the rate-limit function and the permissions, so a reviewer can rebuild the database.
+- Added .env.example with every variable name and no values, and a .gitignore exception so it is tracked while .env.local stays private.
+- Wrote a first draft of the README (what it is, how it works, quick start, environment variables, five decisions and known limits). Screenshots and the demo video are still to do.
+
+**Learned:**
+- `git status` caught a mistake: the supabase folder had been created inside app/ instead of the project root. I moved it with Move-Item before committing.
+- `git check-ignore -v` shows which .gitignore line is hiding a file. A `!` line only works when it comes after the rule it overrides.
+- PowerShell and cmd use different commands, for example Remove-Item -Recurse -Force instead of rmdir /s /q.
+
+**Stuck on:**
+- .env.example did not show up in git status. It turned out the file had never been created; the .gitignore exception was already correct.
+
+**Tomorrow:** (fill in at the end of the day)
