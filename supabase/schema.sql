@@ -14,6 +14,7 @@ create table leads (
   company text,
   role text,
   spend_band text,
+    kind text not null default 'report',
   created_at timestamptz not null default now()
 );
 

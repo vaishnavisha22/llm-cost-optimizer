@@ -14,6 +14,7 @@ const bodySchema = z.object({
   role: z.string().trim().max(100).optional(),
   spendBand: z.enum(["lt-100", "100-1k", "1k-10k", "10k-50k", "50k-plus"]).optional(),
   website: z.string().optional(), // honeypot: real users leave it empty
+    kind: z.enum(["report", "price-alert"]).default("report"),
 });
 
 const money = new Intl.NumberFormat("en-US", {
@@ -70,7 +71,8 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return NextResponse.json({ error: "Please check your email address." }, { status: 400 });
   }
-  const { reportId, email, company, role, spendBand, website } = parsed.data;
+  const { reportId, email, company, role, spendBand, website , kind } = parsed.data;
+
   if (website) return NextResponse.json({ ok: true, emailed: false });
 
   try {
@@ -88,6 +90,7 @@ export async function POST(request: Request) {
       company: company || null,
       role: role || null,
       spend_band: spendBand ?? null,
+            kind,
     });
     if (error) {
       console.error("Lead insert failed:", error);
