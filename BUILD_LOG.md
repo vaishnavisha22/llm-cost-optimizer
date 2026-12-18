@@ -96,6 +96,7 @@
 - Added supabase/schema.sql with the three tables (reports, leads, api_usage), the rate-limit function and the permissions, so a reviewer can rebuild the database.
 - Added .env.example with every variable name and no values, and a .gitignore exception so it is tracked while .env.local stays private.
 - Wrote a first draft of the README (what it is, how it works, quick start, environment variables, five decisions and known limits). Screenshots and the demo video are still to do.
+- Ran Lighthouse on the live home page in an incognito window: Performance 100, Accessibility 100, Best Practices 100.
 
 **Learned:**
 - `git status` caught a mistake: the supabase folder had been created inside app/ instead of the project root. I moved it with Move-Item before committing.
