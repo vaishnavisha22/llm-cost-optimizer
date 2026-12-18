@@ -57,6 +57,13 @@
 - Added a quality warning under each downgrade recommendation: benchmarks are general scores, so the user should test the cheaper model on their own prompts before switching.
 - Deployed to Vercel with the Supabase environment variables. The live URL is https://llm-cost-optimizer-beta.vercel.app
 -Raised the minimum tier for chat at 'good enough' from 3 to 2, so cheap-but-weak models are not suggested.
+- Added email capture on the report page: email is required, company, role and spend band are optional, and a hidden honeypot field catches bots. Leads go to the private table and Resend sends an email with the report link.
+- Applied a dark theme from one set of CSS variables in globals.css, a dark headline card for the savings figure, and placed the email form beside the report on wide screens.
+- Built the plain-English intake: a Gemini free-tier model returns JSON, the reply is validated with Zod, missing values get defaults, every guessed value is marked "inferred", and no cost is shown until the user confirms. If the AI fails, times out or returns invalid data, the page shows a clear message and the manual form keeps working.
+- Added abuse protection: per-IP hourly limits on the intake, lead and report routes, a hard daily cap of 500 intake calls, a 1,500 character input limit, and counters stored in Supabase. If the counter cannot be reached, the request is refused. I tested it by lowering the limit and checking that the next call was blocked while the form kept working.
+- Added a quality warning under each downgrade recommendation: benchmarks are general scores, so test the cheaper model on your own prompts first.
+- Added 6 tests for validating the AI output (28 tests in total) and deployed everything to Vercel.
+
 
 **Learned:**
 - My laptop type-check passed because the .next folder already held Next.js generated types, but a fresh CI machine does not have them. CI showed a problem my laptop hid.
@@ -64,16 +71,20 @@
 - A Supabase table created with SQL does not give the service role permission by default. It needs explicit GRANT statements. I kept the browser roles without any access on purpose.
 - Supabase has a publishable key (safe for browsers) and a secret key (server only). Mixing them up gives "Invalid API key".
 - Always return JSON from an API route, even on failure, so the page can show a clear message.
+- Resend's sandbox only delivers to the account owner's address until a domain is verified.
+- A rate limit that lives in memory does not work on serverless, so the counters live in the database.
 
 **Stuck on:**
 - CI failed with "Cannot find name 'LayoutProps'" in app/layout.tsx. I replaced the generated type with an explicit children type.
 - CI failed again on an `<a>` tag used for an internal link. Fixed with next/link.
 - Saving a report failed four times in a row, each with a different cause: the Supabase key was pasted into the URL variable, the publishable key was used instead of the secret key, the service role had no GRANT on the tables, and the share page fetched data outside Suspense.
 - The first Vercel build failed with the same Suspense error from an older commit. The fixed commit built fine.
+- Emails only reached my own address because of the Resend sandbox. I decided not to buy a domain for a take-home and documented the limit.
 
 **Assumptions:**
 - Report ids are 8-character random strings. Anyone with the link can view that report, but the link is not guessable.
 - The public report never includes email or company. Those live only in the `leads` table.
 - Resend without a verified domain can only email my own address, so email testing will use that.
+- The "Book a call with Meterline" link is a placeholder because Meterline is fictional.
 
-**Tomorrow:** Add the email capture form (email, optional company, role and spend band) with Resend, add the plain-English intake with Zod validation and a manual fallback, and add rate limiting and a daily spend cap.
+**Tomorrow:**  Test the live site end to end, add the "tell me when prices drop" signup for already-efficient setups, run Lighthouse on mobile, write ARCHITECTURE.md, PROMPTS.md and TESTS.md while the code is fresh, and talk to real people for the customer conversations.
