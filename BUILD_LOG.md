@@ -91,7 +91,7 @@
 
 
 ## Day 4 — 2026-12-18
-**Hours worked:** X
+**Hours worked:** 4
 **Shipped today:**
 - Added supabase/schema.sql with the three tables (reports, leads, api_usage), the rate-limit function and the permissions, so a reviewer can rebuild the database.
 - Added .env.example with every variable name and no values, and a .gitignore exception so it is tracked while .env.local stays private.
@@ -106,4 +106,5 @@
 **Stuck on:**
 - .env.example did not show up in git status. It turned out the file had never been created; the .gitignore exception was already correct.
 
-**Tomorrow:** (fill in at the end of the day)
+**Tomorrow:** 
+-Documentational works , architecture , prompts , tests , landing page and the remainings.
