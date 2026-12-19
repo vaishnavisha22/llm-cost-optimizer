@@ -108,3 +108,24 @@
 
 **Tomorrow:** 
 -Documentational works , architecture , prompts , tests , landing page and the remainings.
+
+## Day 5 — 2026-12-19
+**Hours worked:** X
+**Shipped today:**
+- Worked on the documentation: added ARCHITECTURE.md, TESTS.md, PROMPTS.md, GTM.md, UNIT_ECONOMICS.md, METRICS.md, LANDING_COPY.md, RETRO.md and CUSTOMER_CONVERSATIONS.md to the repo, and updated README.md.
+- Read through each document against the code and edited the parts that did not match what I built.
+- No product code changed today.
+-Customer conversation made (2 out of 3).
+
+**Learned:**
+- Writing the architecture and unit economics showed me which numbers in the project are my own assumptions (cache hit rate, easy-request shares, tier cut-offs, the margin Meterline earns) and which come from official sources.
+- The documents have to match the code exactly: the test count, the limits and the prices are written in more than one place.
+-Different customers uses different models(no variation of tiers).
+
+**Stuck on:**
+- Still to do: the customer conversations, the TODO parts of PROMPTS.md and RETRO.md, screenshots and the demo video.
+
+**Assumptions:**
+- The funnel and margin numbers in GTM.md and UNIT_ECONOMICS.md are assumptions until I have real data from the customer conversations.
+
+**Tomorrow:** Test the live intake and fill in PROMPTS.md and RETRO.md, do the customer conversations and fill CUSTOMER_CONVERSATIONS.md, take the screenshots and record the demo video, fix the test count, and finish the pricing and tier files.
