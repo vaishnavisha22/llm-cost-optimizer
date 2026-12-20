@@ -13,6 +13,7 @@ A free web app for engineers and founders who build on LLM APIs. Describe your w
 ![Calculator with plain-English intake](docs/screenshots/calculator.png)
 ![Results with the lever chart](docs/screenshots/result(1).png)
 ![Results with the lever chart](docs/screenshots/result(2).png)
+![Results with the lever chart](docs/screenshots/result(3).png)
 ![Shared report page with the email form](docs/screenshots/report.png)
 ![Share preview image](docs/screenshots/og-image.png)
 ![Lighthouse scores on the live home page](docs/screenshots/lighthouse.png)
