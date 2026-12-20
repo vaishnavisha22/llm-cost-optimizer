@@ -22,31 +22,31 @@ Questions to ask:
 
 ## Conversation 1
 
-- **Name or initials:** TODO
+- **Name or initials:** Mr. N.P
 - **Role:** TODO
-- **Company stage:** TODO (for example solo developer, seed startup, student project with a paid key)
-- **Approximate monthly LLM spend:** TODO
-- **Date and length of the call:** TODO
+- **Company stage:** Developer
+- **Approximate monthly LLM spend:** $20
+- **Date and length of the call:** 2026-12-19
 
-**What we talked about (2 or 3 sentences):** TODO
+**What we talked about (2 or 3 sentences):** What they use , how they implement , does they contain any limit during usage , how much they pay , what they found surprising about the usage.
 
 **Direct quotes (at least 3):**
 
-> "TODO"
+- It can adapt according to developer's will.
 
-> "TODO"
+- "TODO"
 
-> "TODO"
+- "TODO"
 
-**The most surprising thing they said:** TODO
+**The most surprising thing they said:** Efficient plugins:- Some of its plugins are that much efficient that can help us to preserve our precious tokens.
 
-**What it changed in my product:** TODO (be specific: what you changed on the page, in a default, in a message or in the plan, and where it is in the code or the documents)
+**What it changed in my product:** Asked me to change the position of the email section on the resu7lt page and I shifted that and it looked more good.
 
 ## Conversation 2
 
-- **Name or initials:** TODO
-- **Role:** TODO
-- **Company stage:** TODO
+- **Name or initials:** Mrs. S.P
+- **Role:** Developer
+- **Company stage:** Development
 - **Approximate monthly LLM spend:** TODO
 - **Date and length of the call:** TODO
 

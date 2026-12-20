@@ -335,7 +335,19 @@ export default function Home() {
     return (
       <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
         <Hero />
-        <p className="muted">Loading…</p>
+        {/* <p className="muted">Loading…</p> */}
+                <section className="card mb-6">
+          <h2 className="text-lg font-semibold">How it works</h2>
+          <ol className="muted mt-2 list-decimal space-y-1 pl-5 text-sm">
+            <li>Describe your workload in the form, or in plain English.</li>
+            <li>
+              See your current spend, the cheaper models that meet your quality need, and savings
+              from caching, batch pricing and routing.
+            </li>
+            <li>Save the report to get a public link you can share.</li>
+          </ol>
+          <p className="muted mt-3 text-sm">Loading the calculator…</p>
+        </section>
       </main>
     );
   }

@@ -24,6 +24,13 @@
 - A failing test with `console.log` showed me that MODELS was empty, which was faster than guessing.
 - A new React lint rule blocks calling setState directly inside an effect. I moved the localStorage load into the initial state and used useSyncExternalStore so the server render stays safe.
 
+Assumptions:
+- DeepSeek: the peak price is used as list price (conservative).
+- DeepSeek and the open-weight provider have fewer than three verified tiers, so I did not fill the missing mid-tier with unverified models.
+- Gemini prices valid on the submission date are the main ones; the 2027-01-01 changes are noted next to them.
+- Cache hit rate is assumed to be 90%. Routing assumes a share of easy requests per task type (for example 70% for classification, 10% for agentic). Meterline discount is a flat 20% on what is left after the other levers.
+- Quality tiers are my own judgment on top of the Artificial Analysis score; the cutoffs are somewhat arbitrary and are explained in MODEL_TIERS.md.
+
 **Stuck on:**
 - Screenshots from Google's AI summary and third-party sites (CostGoat, blogs) are not official sources, so I re-checked prices on each provider's own page.
 - Gemini: I first picked a Live (voice) model as the smallest one, which is wrong for a text tool. I also wrote "batch not available" because I looked at the wrong model's Batch tab. Fixed both after checking each model's own tab.
@@ -33,13 +40,6 @@
 - Two tests failed because MODELS was empty after I re-pasted the top of models.ts. A console.log of the model ids found it.
 - Pricing took most of the morning because every provider page has its own layout and tabs.
 - ESLint flagged setState inside useEffect in the form. Fixed by loading saved data in the initial state instead.
-
-**Assumptions:**
-- DeepSeek: the peak price is used as list price (conservative).
-- DeepSeek and the open-weight provider have fewer than three verified tiers, so I did not fill the missing mid-tier with unverified models.
-- Gemini prices valid on the submission date are the main ones; the 2027-01-01 changes are noted next to them.
-- Cache hit rate is assumed to be 90%. Routing assumes a share of easy requests per task type (for example 70% for classification, 10% for agentic). Meterline discount is a flat 20% on what is left after the other levers.
-- Quality tiers are my own judgment on top of the Artificial Analysis score; the cutoffs are somewhat arbitrary and are explained in MODEL_TIERS.md.
 
 **Tomorrow:** Set up CI, then create the Supabase tables and save each report so it gets its own public URL.
 
@@ -74,6 +74,13 @@
 - Resend's sandbox only delivers to the account owner's address until a domain is verified.
 - A rate limit that lives in memory does not work on serverless, so the counters live in the database.
 
+Assumptions:
+- Report ids are 8-character random strings. Anyone with the link can view that report, but the link is not guessable.
+- The public report never includes email or company. Those live only in the `leads` table.
+- Resend without a verified domain can only email my own address, so email testing will use that.
+- The "Book a call with Meterline" link is a placeholder because Meterline is fictional.
+
+
 **Stuck on:**
 - CI failed with "Cannot find name 'LayoutProps'" in app/layout.tsx. I replaced the generated type with an explicit children type.
 - CI failed again on an `<a>` tag used for an internal link. Fixed with next/link.
@@ -81,11 +88,6 @@
 - The first Vercel build failed with the same Suspense error from an older commit. The fixed commit built fine.
 - Emails only reached my own address because of the Resend sandbox. I decided not to buy a domain for a take-home and documented the limit.
 
-**Assumptions:**
-- Report ids are 8-character random strings. Anyone with the link can view that report, but the link is not guessable.
-- The public report never includes email or company. Those live only in the `leads` table.
-- Resend without a verified domain can only email my own address, so email testing will use that.
-- The "Book a call with Meterline" link is a placeholder because Meterline is fictional.
 
 **Tomorrow:**  Test the live site end to end, add the "tell me when prices drop" signup for already-efficient setups, run Lighthouse on mobile, write ARCHITECTURE.md, PROMPTS.md and TESTS.md while the code is fresh, and talk to real people for the customer conversations.
 
@@ -129,3 +131,15 @@
 - The funnel and margin numbers in GTM.md and UNIT_ECONOMICS.md are assumptions until I have real data from the customer conversations.
 
 **Tomorrow:** Test the live intake and fill in PROMPTS.md and RETRO.md, do the customer conversations and fill CUSTOMER_CONVERSATIONS.md, take the screenshots and record the demo video, fix the test count, and finish the pricing and tier files.
+
+## Day 6 — 2026-12-20
+**Hours worked:** 7
+**Shipped today:**
+- Filled in the remaining parts of the documents: PROMPTS.md, RETRO.md, CUSTOMER_CONVERSATIONS.md and the README (screenshots, demo video link and the environment variables table).
+- Ran the assignment checks one by one against the brief: the live flow (plain-English intake, form, results, save, share link, email, price-drop signup), the share preview image, rate limits, Lighthouse, and lint, type-check, tests and build.
+- Answered the open questions in the remaining documents and matched numbers across them (test count, limits, scores).
+**Learned:**
+- Checking the repo file by file against the brief caught small mismatches before submission, such as placeholders, the test count and a field in my build log that was not in the required format.
+- A page that loads its form in the browser shows only a loading line to a tool that does not run JavaScript, so the server HTML needs real content too.
+**Stuck on:** Getting enough real customer conversations in the time I had. 
+**Tomorrow:** Final check of every required file, confirm the latest commit is green, and submit the Google Form before 8 PM IST.
