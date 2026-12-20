@@ -123,7 +123,7 @@
 -Different customers uses different models(no variation of tiers).
 
 **Stuck on:**
-- Still to do: the customer conversations, the TODO parts of PROMPTS.md and RETRO.md, screenshots and the demo video.
+- Still to do: the customer conversations, the remaining parts of PROMPTS.md and RETRO.md, screenshots and the demo video.
 
 **Assumptions:**
 - The funnel and margin numbers in GTM.md and UNIT_ECONOMICS.md are assumptions until I have real data from the customer conversations.
