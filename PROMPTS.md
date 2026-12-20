@@ -130,7 +130,7 @@ I still need to complete the live testing and record the actual results for each
 | Input | What I expected | What happened | Fix |
 |---|---|---|---|
 
-| The assignment example (support bot plus nightly tagging of 200k tickets) | I expected that nightly job would be 200000 but it came of 6000000  | There was inferred in the details that were not given in tha AI Intake i.e the suggested or the guessed numbers. | I changed the details in the forms as per my wish and then the inferred was gone and I was with my Looks Right key. |
+| The assignment example (support bot plus nightly tagging of 200k tickets) | I expected that there will exist only one but there were both i.e there were 2 Workload Lines one with the Support Bot and the other was of Nightly tagging  | There were inferred details for Support Bot Input Tokens : 3000 , Output Tokens : 400 with the given Requests per Month of 40000. And for  Nightly Tagging (Inferred) Input tokens:500 , Output Tokens:20 | The Task Type for Support Bot was Chat and the Task Type for Nightly Tagging was classification/extraction. |
 
 | "We use Claude for everything, about 1M requests a month, short prompts." | The model guessed in this test was Claude Sonnet 5.5 , Quality - Good enough is fine and the Marked Inferred were for requests per month - 1000000 , avg input tokens - 200 with Task Type - Chat| I captured with these entries the result was the save of about $1824.00 per month | Changes in the inferred fields changed the result and I guess the major fix should be of the tier of the Claude it should be Claude Fable 5.2|
 
