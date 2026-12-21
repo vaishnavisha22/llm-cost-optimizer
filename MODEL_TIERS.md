@@ -1,7 +1,7 @@
 # Model Tiers
 
 Source for quality scores: Artificial Analysis Intelligence Index (https://artificialanalysis.ai/leaderboards/models).
-Index version used: __ (check on the site)
+
 
 ## Scores
 
