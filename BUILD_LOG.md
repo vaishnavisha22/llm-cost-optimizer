@@ -143,3 +143,15 @@ Assumptions:
 - A page that loads its form in the browser shows only a loading line to a tool that does not run JavaScript, so the server HTML needs real content too.
 **Stuck on:** Getting enough real customer conversations in the time I had. 
 **Tomorrow:** Final check of every required file, confirm the latest commit is green, and submit the Google Form before 8 PM IST.
+
+## Day 7 — 2026-12-21
+**Hours worked:** 4
+**Shipped today:**
+- Finished CUSTOMER_CONVERSATIONS.md with three conversations, using the people's own words from our chats.
+- Ran the final checklist from the brief on the repo and on the live site: all required files are present, no  placeholder is left, no secrets are in the repo, and lint, type-check, tests and build pass. The latest commit has green checks and the live deployment is ready.
+- Submitted the Google Form with the repo URL and the live URL.
+**Learned:**
+- Real conversations take longer than code. Asking people early and then asking for their exact words in a chat was the fastest way to get usable quotes.
+- Checking the repo file by file against the brief is worth doing last, because small mismatches only show up then.
+**Stuck on:** Getting the last customer's feedback on deadline day. 
+**Tomorrow:** Nothing planned. The Round 1 submission is complete.
