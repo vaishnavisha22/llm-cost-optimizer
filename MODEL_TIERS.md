@@ -2,7 +2,6 @@
 
 Source for quality scores: Artificial Analysis Intelligence Index (https://artificialanalysis.ai/leaderboards/models).
 
-
 ## Scores
 
 | Model | Variant | Intelligence Index | Page URL | Checked |
