@@ -17,6 +17,8 @@ This will help me understand how many users are actually saving money with the t
 
 -Share-Link Visits per Saved Report: How many people open a report link`/r/` shared by another user. This can help bring more visitors to the website.
 
+These three input metrics will help to record the results.
+
 ## What I would instrument first
 
 Two tables already exist, so the first numbers come from SQL with no new tooling:
