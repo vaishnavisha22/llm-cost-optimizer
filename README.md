@@ -18,7 +18,7 @@ A free web app for engineers and founders who build on LLM APIs. Describe your w
 ![Share preview image](docs/screenshots/og-image.png)
 ![Lighthouse scores on the live home page](docs/screenshots/lighthouse.png)
 
-Lighthouse on the live home page (incognito): Performance 100, Accessibility 100, Best Practices 100.
+Lighthouse on the live home page (incognito): Performance 99, Accessibility 100, Best Practices 100.
 
 ## How it works
 
