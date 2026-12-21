@@ -16,7 +16,7 @@ I have also configured GitHub Actions through .github/workflows/ci.yml. Whenever
 
 -| Area | File | Tests |
 |---|---|---|
-| Monthly cost calculation | 'lib/cost.test.ts' | 2
+| Monthly cost calculation | lib/cost.test.ts | 2
 | Prompt caching | 'lib/caching.test.ts' | 3
 | Batch pricing and savings calculation | 'lib/levers.test.ts' | 5
 |Quality tiers and model selection | 'lib/tiers.test.ts' | 7
@@ -27,7 +27,7 @@ I have also configured GitHub Actions through .github/workflows/ci.yml. Whenever
 
 ## Details of the tests
 
-###  lib/cost.test.ts – Monthly cost calculation
+###  'lib/cost.test.ts' – Monthly cost calculation
 
 | Test | What it covers |
 |---|---|
