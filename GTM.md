@@ -1,44 +1,46 @@
 # Go-to-market
 
 ## Exact target user
-I want to focus mainly on AI engineers or founding engineers who handle the LLM integration in small software startups.
-These startups should ideally have around 5 to 50 employees and be at the seed or Series A stage. Their monthly spending on OpenAI, Anthropic or Gemini APIs should be somewhere between $2,000 and $30,000.
-Most of these teams choose a model when they first build their product and continue using it. They are usually busy with development and other work, so they may not get enough time to check whether another model can do the same job at a lower cost.
-Technical founders who manage the entire AI setup themselves are another group I want to target.
+My primary target users are AI Engineers and Founding Engineers working at seed-stage or Series A software startups with approximately 5–50 employees.
 
-I don't want to target every AI startup. My main focus is on teams that already spend a good amount of money on AI APIs.
+These engineers are directly responsible for integrating and maintaining LLM APIs in their products. Ideally, their companies should already be spending between $2,000 and $30,000 per month on OpenAI, Anthropic or Gemini APIs.
+
+I would also target technical founders who manage their company's AI infrastructure themselves.
+
+I am focusing on people who have enough technical knowledge to understand model selection, token usage, API calls and latency, but may not have enough time to regularly compare different providers and pricing options.
+
+Many teams select an AI model during the initial development stage and continue using it even when cheaper alternatives become available. Meterline can help these teams identify opportunities to reduce their API expenses without unnecessarily compromising output quality.
+
+I don't want to target every AI startup. My focus is specifically on companies that already have meaningful LLM spending and a clear reason to optimize it.
 
 ## The moment they need this
-A company may start looking for a tool like this when its monthly AI bill suddenly increases.
-For example, the CEO or finance team might ask the engineering team why the API bill has doubled.
-They may also hear about cheaper models, prompt caching or batch API discounts and want to know if they can reduce their spending.
-At that point, they might search for things like:
+Companies usually start looking for an LLM cost optimization tool when they notice an unexpected increase in their monthly API expenses.
+For example, the finance team might report that the AI API bill has increased significantly compared to the previous month. The engineering team may then be asked to investigate the reason behind the increase.
+Another situation could be when an engineer discovers a cheaper model that claims to provide similar output quality. They may want to test whether switching models, enabling prompt caching or using batch processing could reduce their expenses.
 
-How to reduce OpenAI API costs
+At this point, they might search for:
+
+How to reduce OpenAI API costs?
 How much can prompt caching save?
-Batch API discounts
-Claude vs GPT cost per request
-LLM cost calculator
-Cheaper models for classification tasks
+OpenAI vs Claude pricing per request.
+Best cheaper models for classification tasks.
+How to optimize LLM API spending?
+LLM cost calculator for startups.
 
-These are the situations where Meterline can be useful.
+These situations create an opportunity for Meterline. Instead of manually comparing multiple pricing pages and calculating estimated savings in spreadsheets, engineers can use Meterline to understand their potential savings and make better model-selection decisions.
 
 ## Where they spend time
-I would mainly look for AI engineers and developers in online communities where they discuss LLMs, coding and API usage.
+I would focus on online platforms where engineers and technical founders already discuss LLM development, API costs and infrastructure problems.
 
-Some places I would try are:
+Some relevant communities:
 
-Hacker News: Especially Show HN posts and discussions about new AI models.
+Hacker News: Especially Show HN posts and technical discussions about AI infrastructure, new models and developer tools.
+Reddit: Communities such as r/LocalLLaMA, r/OpenAI, r/ClaudeAI and r/ChatGPTCoding, where developers share experiences and discuss model performance.
+X (Twitter): AI engineers, independent developers and startup founders frequently share experiments, cost comparisons and technical findings.
+Newsletters: TLDR AI and The Rundown AI can help me understand current AI trends and identify topics that interest developers.
+Discord: AI provider and agent-framework communities where developers discuss implementation problems and share resources.
 
-Reddit: Communities like r/LocalLLaMA, r/OpenAI, r/ClaudeAI and r/ChatGPTCoding.
-
-X (Twitter): Accounts and discussions related to AI engineers and independent developers.
-
-Newsletters: TLDR AI and The Rundown AI.
-
-Discord: AI provider and agent-framework communities.
-
-Indie Hackers and LinkedIn: Groups where startup founders and engineering leads discuss their work.
+Indie Hackers and LinkedIn: Useful for reaching startup founders, technical co-founders and engineering leads.
 
 ## First 100 users in 30 days, no paid budget
 My target is to get 100 saved reports within the first 30 days. I am counting a user as someone who successfully saves a report.
