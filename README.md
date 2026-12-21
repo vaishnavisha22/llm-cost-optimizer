@@ -4,7 +4,7 @@ A free web app for engineers and founders who build on LLM APIs. Describe your w
 
 **Live demo:** https://llm-cost-optimizer-beta.vercel.app
 
-**Demo video:** TODO add the link here
+**Demo video:** https://drive.google.com/file/d/1QMIXP9Kg-FXTsfCDfpUv5DItVITViodH/view?usp=sharing
 
 **Try it:**  *We run a support bot on GPT-4-class models, about 40k chats a month, long system prompt, and a nightly job that tags 200k tickets.*
 
