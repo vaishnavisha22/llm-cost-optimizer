@@ -2,18 +2,23 @@
 Meterline is a fictional company, so all the numbers in this section are based on my own assumptions. These are not actual results or measured data.
 
 ## What a converted customer is worth
--I am assuming that one customer uses Meterline for $5,000 worth of LLM services every month.
--Meterline gives a flat 20% discount, so the customer pays $4,000 per month.
--If the customer signs a 12-month contract, the total payment will be $48,000.
--I am assuming that Meterline gets committed capacity at 30% less than the original price. This means Meterline pays $3,500 for the same usage.
--After paying this amount, Meterline makes $500 profit every month, or $6,000 in a year. This gives a gross margin of 12.5%.
--The 30% discount is my biggest assumption because the actual deal with providers is not confirmed yet.
--I have also assumed that 40% of customers leave every year. Based on this, the average customer stays for 2.5 years.
--So, the total gross profit from one customer over their lifetime would be:
-$6,000 x 2.5 = $15,000
+I am assuming that one paying customer routes $5,000 worth of LLM services through Meterline every month.
 
--I am keeping a 3:1 ratio between customer lifetime value and the cost of getting that customer. This means I should not spend more than $5,000 to get one paying customer.
--I have also counted my own working time at $50 per hour.
+Meterline offers a flat 20% discount, meaning the customer pays $4,000 per month instead of $5,000. If the customer signs a 12-month contract, the total annual revenue from that customer will be $48,000.
+
+I am assuming Meterline can purchase committed capacity from providers at 30% below the original list price. This means Meterline pays $3,500 for the same monthly usage.
+
+After subtracting this cost, Meterline earns $500 per month, or $6,000 per year. This gives the company a gross margin of 12.5%.
+
+The 30% provider discount is my biggest assumption because actual provider agreements have not been confirmed. If Meterline cannot negotiate this discount, its profitability will be affected.
+
+I am also assuming an annual customer churn rate of 40%. This means the average customer stays for approximately 2.5 years.
+
+Therefore, the estimated customer lifetime value (LTV), based on gross profit, is:
+
+$6,000 × 2.5 = $15,000
+
+I want to maintain a 3:1 LTV-to-CAC ratio. This means the cost of acquiring one paying customer should not exceed $5,000. I have also included my own working time at $50 per hour so that acquisition costs reflect the value of time spent.
 
 ## Funnel I am assuming
 
